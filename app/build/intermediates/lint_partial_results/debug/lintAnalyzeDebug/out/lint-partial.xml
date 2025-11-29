@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<incidents format="6" by="lint 8.5.0" type="partial_results">
+    <map id="UnsafeIntentLaunch">
+            <map id="unprotected">
+                <entry
+                    name="com.example.dataleakprevent.MainActivity"
+                    boolean="true"/>
+            </map>
+    </map>
+    <map id="UnsafeImplicitIntentLaunch">
+            <map id="actionsSent">
+                    <map id="android.settings.ACCESSIBILITY_SETTINGS (used to start an activity)">
+                        <location id="0"
+                            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/example/dataleakprevent/MainActivity.kt"
+                            line="129"
+                            column="22"
+                            startOffset="4831"
+                            endLine="129"
+                            endColumn="68"
+                            endOffset="4877"/>
+                    </map>
+            </map>
+    </map>
+    <map id="UnusedResources">
+        <location id="R.string.leak_summary_details_title"
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/values/strings.xml"
+            line="24"
+            column="13"
+            startOffset="1748"
+            endLine="24"
+            endColumn="46"
+            endOffset="1781"/>
+        <location id="R.color.teal_700"
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/values/colors.xml"
+            line="7"
+            column="12"
+            startOffset="254"
+            endLine="7"
+            endColumn="27"
+            endOffset="269"/>
+        <location id="R.string.export_subject"
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/values/strings.xml"
+            line="8"
+            column="13"
+            startOffset="386"
+            endLine="8"
+            endColumn="34"
+            endOffset="407"/>
+        <location id="R.color.purple_200"
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/values/colors.xml"
+            line="3"
+            column="12"
+            startOffset="64"
+            endLine="3"
+            endColumn="29"
+            endOffset="81"/>
+        <entry
+            name="model"
+            string="color[black(U),card_border(U),ic_launcher_background(U),purple_200(D),purple_500(U),purple_700(U),teal_200(D),teal_700(D),white(U)],drawable[ic_security(U)],id[switch_clipboard_monitor(U),switch_network_monitor(U),btn_export(U),txt_summary_heading(U),recycler_events(D),empty_state(D),img_app_icon(D),txt_app_name(D),txt_leak_types(D),txt_leak_count(D),txt_last_seen(D),txt_type(D),txt_details(D),txt_reason(D),txt_timestamp(D)],layout[activity_main(U),item_app_summary(U),layout_empty_state(U),item_leak_event(U)],mipmap[ic_launcher(U),ic_launcher_round(U)],string[app_name(U),accessibility_service_label(U),clipboard_switch(U),network_switch(U),export_button(U),leak_summary_title(U),empty_state_description(U),empty_state_title(U),empty_state_message(U),export_title(D),export_subject(D),no_logs_to_export(U),vpn_consent_granted(U),vpn_consent_denied(U),accessibility_title(U),accessibility_message(U),enable(U),clipboard_toast(U),leak_summary_count_format(U),leak_summary_generic_reason(U),leak_summary_unknown_app(U),leak_summary_details_title(D),leak_summary_details_header(U),leak_summary_more_events(U),export_pdf_title(U),export_pdf_subject(U),export_pdf_failed(U)],style[Theme_AppDataLeakageDetect(U),TextAppearance_AppCompat_Medium(R),TextAppearance_AppCompat_Body2(R),TextAppearance_AppCompat_Small(R),TextAppearance_AppCompat_Body1(R),Base_Theme_AppDataLeakageDetect(U),Theme_Material3_DayNight_NoActionBar(R)],xml[accessibility_service_config(U),file_paths(U)];19^21^22^a^23^b^24^3b^0^c^d^1a^1b,1a^1^25^9^3b^0^3c^3d,1b^25^9^26^3b^27^3e,1c^1^3b^0^3e^3c^3d,1d^2^9,1e^2^9,3a^3f^40,3f^40^4^8^5,41^2e;;;"/>
+        <location id="R.color.teal_200"
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/values/colors.xml"
+            line="6"
+            column="12"
+            startOffset="208"
+            endLine="6"
+            endColumn="27"
+            endOffset="223"/>
+        <location id="R.string.export_title"
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/values/strings.xml"
+            line="7"
+            column="13"
+            startOffset="329"
+            endLine="7"
+            endColumn="32"
+            endOffset="348"/>
+    </map>
+
+</incidents>

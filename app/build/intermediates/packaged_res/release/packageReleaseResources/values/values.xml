@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:ns1="http://schemas.android.com/tools">
+    <color name="black">#FF000000</color>
+    <color name="card_border">#1F000000</color>
+    <color name="ic_launcher_background">#FFFFFF</color>
+    <color name="purple_200">#FFBB86FC</color>
+    <color name="purple_500">#FF6200EE</color>
+    <color name="purple_700">#FF3700B3</color>
+    <color name="teal_200">#FF03DAC5</color>
+    <color name="teal_700">#FF018786</color>
+    <color name="white">#FFFFFFFF</color>
+    <string name="accessibility_message">We only store anonymized fingerprints to help you detect accidental data leakage. Enable the accessibility service to monitor clipboard copies.</string>
+    <string name="accessibility_service_label">Leak shield clipboard monitor</string>
+    <string name="accessibility_title">Enable clipboard monitor</string>
+    <string name="app_name">Leak Shield</string>
+    <string name="clipboard_switch">Monitor clipboard for sensitive data</string>
+    <string name="clipboard_toast">Clipboard may contain sensitive info. Logged securely.</string>
+    <string name="empty_state_description">Shield icon</string>
+    <string name="empty_state_message">When we detect suspicious clipboard or network activity it will appear here.</string>
+    <string name="empty_state_title">No leaks yet</string>
+    <string name="enable">Enable</string>
+    <string name="export_button">Export logs</string>
+    <string name="export_pdf_failed">Unable to create leak report. Please try again.</string>
+    <string name="export_pdf_subject">Leak shield report</string>
+    <string name="export_pdf_title">Share leak report PDF</string>
+    <string name="export_subject">Leak monitor report</string>
+    <string name="export_title">Share leak log</string>
+    <string name="leak_summary_count_format">%1$d suspicious events • %2$s</string>
+    <string name="leak_summary_details_header">Recent activity:</string>
+    <string name="leak_summary_details_title">Leak activity details</string>
+    <string name="leak_summary_generic_reason">Potential sensitive data detected</string>
+    <string name="leak_summary_more_events">+%1$d older events not shown</string>
+    <string name="leak_summary_title">Apps sending potential sensitive data</string>
+    <string name="leak_summary_unknown_app">Unknown source</string>
+    <string name="network_switch">Monitor network usage for leaks</string>
+    <string name="no_logs_to_export">No leak events to export yet.</string>
+    <string name="vpn_consent_denied">VPN consent denied</string>
+    <string name="vpn_consent_granted">Network monitor enabled</string>
+    <style name="Base.Theme.AppDataLeakageDetect" parent="Theme.Material3.DayNight.NoActionBar">
+        
+        <item name="colorPrimary">@color/purple_500</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="android:statusBarColor" ns1:targetApi="l">@color/purple_700</item>
+
+    </style>
+    <style name="Theme.AppDataLeakageDetect" parent="Base.Theme.AppDataLeakageDetect"/>
+</resources>

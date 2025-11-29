@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<incidents format="6" by="lint 8.5.0" type="conditional_incidents">
+
+    <incident
+        id="ObsoleteSdkInt"
+        severity="warning"
+        message="Unnecessary; SDK_INT is always >= 21">
+        <fix-replace
+            description="Delete tools:targetApi"
+            replacement=""
+            priority="0">
+            <range
+                file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/values/themes.xml"
+                startOffset="1183"
+                endOffset="1202"/>
+        </fix-replace>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/values/themes.xml"
+            line="23"
+            column="45"
+            startOffset="1183"
+            endLine="23"
+            endColumn="64"
+            endOffset="1202"/>
+        <map>
+            <condition minGE="fffffffffff00000"/>
+        </map>
+    </incident>
+
+    <incident
+        id="ForegroundServiceType"
+        severity="error"
+        message="To call `Service.startForeground()`, the `&lt;service>` element of manifest file must have the `foregroundServiceType` attribute specified">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/example/dataleakprevent/DataLeakVpnService.kt"
+            line="57"
+            column="9"
+            startOffset="2320"
+            endLine="57"
+            endColumn="24"
+            endOffset="2335"/>
+        <map>
+            <condition targetGE="34"/>
+        </map>
+    </incident>
+
+    <incident
+        id="QueryPermissionsNeeded"
+        severity="warning"
+        message="As of Android 11, this method no longer returns information about all apps; see https://g.co/dev/packagevisibility for details">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/example/dataleakprevent/DataLeakVpnService.kt"
+            line="157"
+            column="35"
+            startOffset="5955"
+            endLine="157"
+            endColumn="59"
+            endOffset="5979"/>
+        <map>
+            <entry
+                name="queryAll"
+                boolean="true"/>
+        </map>
+    </incident>
+
+    <incident
+        id="NewApi"
+        severity="error"
+        message="">
+        <fix-data minSdk="ffffffffffc00000" requiresApi="ffffffffff800000"/>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/example/dataleakprevent/DataLeakVpnService.kt"
+            line="167"
+            column="20"
+            startOffset="6306"
+            endLine="167"
+            endColumn="47"
+            endOffset="6333"/>
+        <map>
+            <entry
+                name="owner"
+                string="android.security.NetworkSecurityPolicy"/>
+            <api-levels id="minSdk"
+                value="ffffffffffc00000"/>
+            <api-levels id="requiresApi"
+                value="ffffffffff800000"/>
+            <entry
+                name="name"
+                string="isCleartextTrafficPermitted"/>
+            <entry
+                name="message"
+                string="Call requires API level 24 (current min is %1$s): `android.security.NetworkSecurityPolicy#isCleartextTrafficPermitted`"/>
+            <entry
+                name="desc"
+                string="(Ljava.lang.String;)"/>
+        </map>
+    </incident>
+
+    <incident
+        id="MissingPermission"
+        severity="error"
+        message="Call requires permission which may be rejected by user: code should explicitly check to see if permission is available (with `checkPermission`) or explicitly handle a potential `SecurityException`">
+        <fix-data missing="android.permission.ACCESS_FINE_LOCATION, android.permission.ACCESS_COARSE_LOCATION" requirement="|android.permission.ACCESS_COARSE_LOCATION,android.permission.ACCESS_FINE_LOCATION"/>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/example/dataleakprevent/test_app.kt"
+            line="36"
+            column="9"
+            startOffset="1258"
+            endLine="36"
+            endColumn="27"
+            endOffset="1276"/>
+    </incident>
+
+</incidents>

@@ -1,0 +1,26 @@
+[
+    {
+        "merged": "com.example.dataleakprevent.app-mergeDebugResources-43:/layout/item_app_summary.xml",
+        "source": "com.example.dataleakprevent.app-main-46:/layout/item_app_summary.xml"
+    },
+    {
+        "merged": "com.example.dataleakprevent.app-mergeDebugResources-43:/layout/activity_main.xml",
+        "source": "com.example.dataleakprevent.app-main-46:/layout/activity_main.xml"
+    },
+    {
+        "merged": "com.example.dataleakprevent.app-mergeDebugResources-43:/layout/layout_empty_state.xml",
+        "source": "com.example.dataleakprevent.app-main-46:/layout/layout_empty_state.xml"
+    },
+    {
+        "merged": "com.example.dataleakprevent.app-mergeDebugResources-43:/layout/dialog_leak_details.xml",
+        "source": "com.example.dataleakprevent.app-main-46:/layout/dialog_leak_details.xml"
+    },
+    {
+        "merged": "com.example.dataleakprevent.app-mergeDebugResources-43:/layout/item_leak_event.xml",
+        "source": "com.example.dataleakprevent.app-main-46:/layout/item_leak_event.xml"
+    },
+    {
+        "merged": "com.example.dataleakprevent.app-mergeDebugResources-43:/layout/item_event_detail.xml",
+        "source": "com.example.dataleakprevent.app-main-46:/layout/item_event_detail.xml"
+    }
+]

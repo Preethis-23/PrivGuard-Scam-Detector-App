@@ -1,0 +1,20 @@
+R_DEF: Internal format may change without notice
+local
+drawable button_gradient
+drawable ic_location
+drawable ic_send
+id btn_read_send_clipboard
+id btn_send_location
+id btn_send_photos_custom
+id card_clipboard
+id card_header
+id card_info
+id card_media
+id input_layout_photo_limit
+id input_photo_limit
+id txt_clipboard_label
+id txt_media_label
+id txt_status
+layout activity_leaky_main
+string app_name
+style Theme.LeakyApp

@@ -1,0 +1,18 @@
+[
+    {
+        "merged": "com.example.dataleakprevent.app-mergeReleaseResources-43:/layout/layout_empty_state.xml",
+        "source": "com.example.dataleakprevent.app-main-45:/layout/layout_empty_state.xml"
+    },
+    {
+        "merged": "com.example.dataleakprevent.app-mergeReleaseResources-43:/layout/activity_main.xml",
+        "source": "com.example.dataleakprevent.app-main-45:/layout/activity_main.xml"
+    },
+    {
+        "merged": "com.example.dataleakprevent.app-mergeReleaseResources-43:/layout/item_app_summary.xml",
+        "source": "com.example.dataleakprevent.app-main-45:/layout/item_app_summary.xml"
+    },
+    {
+        "merged": "com.example.dataleakprevent.app-mergeReleaseResources-43:/layout/item_leak_event.xml",
+        "source": "com.example.dataleakprevent.app-main-45:/layout/item_leak_event.xml"
+    }
+]

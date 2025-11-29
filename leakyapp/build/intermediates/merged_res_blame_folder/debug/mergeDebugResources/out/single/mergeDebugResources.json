@@ -1,0 +1,22 @@
+[
+    {
+        "merged": "C:\\Users\\preethis\\.gradle\\daemon\\8.7\\com.example.leakyapp-debug-33:\\drawable_button_gradient.xml.flat",
+        "source": "C:\\Users\\preethis\\.gradle\\daemon\\8.7\\com.example.leakyapp-main-35:\\drawable\\button_gradient.xml"
+    },
+    {
+        "merged": "C:\\Users\\preethis\\.gradle\\daemon\\8.7\\com.example.leakyapp-debug-33:\\drawable_ic_send.xml.flat",
+        "source": "C:\\Users\\preethis\\.gradle\\daemon\\8.7\\com.example.leakyapp-main-35:\\drawable\\ic_send.xml"
+    },
+    {
+        "merged": "C:\\Users\\preethis\\.gradle\\daemon\\8.7\\com.example.leakyapp-debug-33:\\layout_activity_leaky_main.xml.flat",
+        "source": "C:\\Users\\preethis\\.gradle\\daemon\\8.7\\com.example.leakyapp-main-35:\\layout\\activity_leaky_main.xml"
+    },
+    {
+        "merged": "C:\\Users\\preethis\\.gradle\\daemon\\8.7\\com.example.leakyapp-debug-33:\\drawable_ic_location.xml.flat",
+        "source": "C:\\Users\\preethis\\.gradle\\daemon\\8.7\\com.example.leakyapp-main-35:\\drawable\\ic_location.xml"
+    },
+    {
+        "merged": "com.example.leakyapp-debug-33:/layout_activity_leaky_main.xml.flat",
+        "source": "com.example.leakyapp-main-35:/layout/activity_leaky_main.xml"
+    }
+]

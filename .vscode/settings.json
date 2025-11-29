@@ -1,0 +1,21 @@
+{
+    "java.configuration.updateBuildConfiguration": "automatic",
+    "java.compile.nullAnalysis.mode": "automatic",
+    "files.exclude": {
+        "**/.gradle": true,
+        "**/build": false,
+        "**/.idea": true
+    },
+    "gradle.nestedProjects": true,
+    "gradle.autoDetect": "on",
+    "java.project.sourcePaths": [
+        "app/src/main/java"
+    ],
+    "java.project.referencedLibraries": [
+        "lib/**/*.jar"
+    ],
+    "files.associations": {
+        "*.gradle": "groovy",
+        "*.kt": "kotlin"
+    }
+}

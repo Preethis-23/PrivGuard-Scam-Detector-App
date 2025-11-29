@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:ns1="http://schemas.android.com/tools">
+    <color name="accent">#00ACC1</color>
+    <color name="accent_dark">#00838F</color>
+    <color name="background">#F5F7FA</color>
+    <color name="black">#FF000000</color>
+    <color name="button_background">#1E88E5</color>
+    <color name="button_background_secondary">#00ACC1</color>
+    <color name="card_background">#FFFFFF</color>
+    <color name="card_border">#E0E0E0</color>
+    <color name="divider">#EEEEEE</color>
+    <color name="error">#F44336</color>
+    <color name="ic_launcher_background">#FFFFFF</color>
+    <color name="primary">#1E88E5</color>
+    <color name="primary_dark">#1565C0</color>
+    <color name="primary_light">#42A5F5</color>
+    <color name="purple_200">#FFBB86FC</color>
+    <color name="purple_500">#FF6200EE</color>
+    <color name="purple_700">#FF3700B3</color>
+    <color name="success">#4CAF50</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="teal_200">#FF03DAC5</color>
+    <color name="teal_700">#FF018786</color>
+    <color name="text_muted">#9E9E9E</color>
+    <color name="text_primary">#1A1A1A</color>
+    <color name="text_secondary">#616161</color>
+    <color name="warning">#FF9800</color>
+    <color name="white">#FFFFFFFF</color>
+    <string name="accessibility_message">We only store anonymized fingerprints to help you detect accidental data leakage. Enable the accessibility service to monitor clipboard copies.</string>
+    <string name="accessibility_service_label">Leak shield clipboard monitor</string>
+    <string name="accessibility_title">Enable clipboard monitor</string>
+    <string name="app_name">Leak Shield</string>
+    <string name="clipboard_preview_prefix">Clipboard sample: %1$s</string>
+    <string name="clipboard_switch">Monitor clipboard for sensitive data</string>
+    <string name="clipboard_toast">Clipboard captured: %1$s</string>
+    <string name="empty_state_description">Shield icon</string>
+    <string name="empty_state_message">When we detect suspicious clipboard or network activity it will appear here.</string>
+    <string name="empty_state_title">No leaks yet</string>
+    <string name="enable">Enable</string>
+    <string name="export_button">Export logs</string>
+    <string name="export_pdf_failed">Unable to create leak report. Please try again.</string>
+    <string name="export_pdf_subject">Leak shield report</string>
+    <string name="export_pdf_title">Share leak report PDF</string>
+    <string name="export_subject">Leak monitor report</string>
+    <string name="export_title">Share leak log</string>
+    <string name="leak_details_no_metadata">No additional metadata recorded</string>
+    <string name="leak_reason_cleartext_allowed">Connection might be unencrypted (cleartext allowed)</string>
+    <string name="leak_reason_large_download">Large download of %1$s detected</string>
+    <string name="leak_reason_large_upload">Large upload of %1$s detected</string>
+    <string name="leak_reason_suspicious_download">Downloaded %1$s of data recently</string>
+    <string name="leak_reason_suspicious_upload">Uploaded %1$s of data recently</string>
+    <string name="leak_reason_transfer_summary">Sent %1$s / received %2$s in %3$d seconds</string>
+    <string name="leak_summary_count_format">%1$d suspicious events • %2$s</string>
+    <string name="leak_summary_details_header">Recent activity:</string>
+    <string name="leak_summary_details_title">Leak activity details</string>
+    <string name="leak_summary_generic_reason">Potential sensitive data detected</string>
+    <string name="leak_summary_more_events">+%1$d older events not shown</string>
+    <string name="leak_summary_title">Apps sending potential sensitive data</string>
+    <string name="leak_summary_unknown_app">Unknown source</string>
+    <string name="leaky_sample_clipboard_pin">Pinned clipboard item</string>
+    <string name="leaky_sample_clipboard_reason">Leaky sample app sent clipboard data</string>
+    <string name="leaky_sample_clipboard_sensitive">System flagged clipboard as sensitive</string>
+    <string name="leaky_sample_media_reason">Leaky sample app exfiltrated media</string>
+    <string name="leaky_sample_reason">Leaky sample app reported location transmission</string>
+    <string name="network_switch">Monitor network usage for leaks</string>
+    <string name="no_logs_to_export">No leak events to export yet.</string>
+    <string name="open_settings">Open settings</string>
+    <string name="refresh_button">Refresh summaries</string>
+    <string name="refresh_toast">Latest leak data refreshed</string>
+    <string name="usage_access_message">Leak Shield needs Usage Access permission to inspect per-app network traffic. Tap Open settings, choose Leak Shield, and enable Allow usage access.</string>
+    <string name="usage_access_title">Allow usage access</string>
+    <string name="usage_access_toast">Usage access is required for network leak detection. Grant it from system settings.</string>
+    <string name="vpn_consent_denied">VPN consent denied</string>
+    <string name="vpn_consent_granted">Network monitor enabled</string>
+    <style name="Base.Theme.AppDataLeakageDetect" parent="Theme.Material3.DayNight.NoActionBar">
+        
+        <item name="colorPrimary">@color/purple_500</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="android:statusBarColor" ns1:targetApi="l">@color/purple_700</item>
+
+    </style>
+    <style name="Theme.AppDataLeakageDetect" parent="Base.Theme.AppDataLeakageDetect"/>
+</resources>

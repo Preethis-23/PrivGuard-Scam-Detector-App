@@ -1,0 +1,283 @@
+```
+╔═══════════════════════════════════════════════════════════════════════════════╗
+║                    REMOTE CONTROL SYSTEM ARCHITECTURE                         ║
+╚═══════════════════════════════════════════════════════════════════════════════╝
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                              YOUR LAPTOP                                     │
+│                                                                              │
+│  ┌────────────────────┐          ┌──────────────────────┐                  │
+│  │  Web Browser       │          │   Flask Server       │                  │
+│  │  localhost:5000    │ ◄──────► │   (server.py)        │                  │
+│  │                    │   HTTP   │                      │                  │
+│  │  [Device Cards]    │          │  - Auto-discover     │                  │
+│  │  📍 Location       │          │  - Send ADB commands │                  │
+│  │  📋 Clipboard      │          │  - Handle responses  │                  │
+│  │  🖼️  Media         │          │                      │                  │
+│  │                    │          │  Port: 5000          │                  │
+│  │  [Bulk Actions]    │          └──────────┬───────────┘                  │
+│  │  🔥 Trigger All    │                     │                              │
+│  └────────────────────┘                     │ ADB Commands                 │
+│                                             │                              │
+└─────────────────────────────────────────────┼──────────────────────────────┘
+                                              │
+                                              │ USB Cable
+                                              │
+                  ┌───────────────────────────┴──────────────────────┐
+                  │                                                   │
+                  ▼                                                   ▼
+        ┌──────────────────┐                              ┌──────────────────┐
+        │  Android Phone 1 │                              │  Android Phone N │
+        │                  │                              │                  │
+        │  ┌────────────┐  │                              │  ┌────────────┐  │
+        │  │ Leaky App  │  │                              │  │ Leaky App  │  │
+        │  │            │  │                              │  │            │  │
+        │  │ ┌────────┐ │  │                              │  │ ┌────────┐ │  │
+        │  │ │Receiver│ │  │     Broadcasts               │  │ │Receiver│ │  │
+        │  │ │        │◄┼──┼──────────────────────────────┼──┼►│        │ │  │
+        │  │ └────┬───┘ │  │                              │  │ └────┬───┘ │  │
+        │  │      │     │  │                              │  │      │     │  │
+        │  │      ▼     │  │                              │  │      ▼     │  │
+        │  │ ┌────────┐ │  │                              │  │ ┌────────┐ │  │
+        │  │ │Triggers│ │  │                              │  │ │Triggers│ │  │
+        │  │ │Leaks   │ │  │                              │  │ │Leaks   │ │  │
+        │  │ └────┬───┘ │  │                              │  │ └────┬───┘ │  │
+        │  └──────┼─────┘  │                              │  └──────┼─────┘  │
+        │         │        │                              │         │        │
+        │         ▼        │                              │         ▼        │
+        │  ┌────────────┐  │                              │  ┌────────────┐  │
+        │  │ Monitor    │  │                              │  │ Monitor    │  │
+        │  │ App        │  │                              │  │ App        │  │
+        │  │ Detects &  │  │                              │  │ Detects &  │  │
+        │  │ Logs       │  │                              │  │ Logs       │  │
+        │  └────────────┘  │                              │  └────────────┘  │
+        └──────────────────┘                              └──────────────────┘
+
+
+╔═══════════════════════════════════════════════════════════════════════════════╗
+║                            COMMAND FLOW EXAMPLE                               ║
+╚═══════════════════════════════════════════════════════════════════════════════╝
+
+  [1] You click "Send Location" button on Device 1
+       │
+       ▼
+  [2] Browser sends: POST /api/trigger/location {"device_id": "abc123"}
+       │
+       ▼
+  [3] Flask Server receives request
+       │
+       ▼
+  [4] Server executes ADB command:
+      adb -s abc123 shell am broadcast \
+        -a com.example.leakyapp.REMOTE_COMMAND \
+        --es command send_location
+       │
+       ▼
+  [5] ADB sends broadcast to Device 1 over USB
+       │
+       ▼
+  [6] RemoteCommandReceiver receives broadcast on Device 1
+       │
+       ▼
+  [7] Receiver launches LeakyMainActivity with action="send_location"
+       │
+       ▼
+  [8] Activity triggers ensurePermissionThenSend()
+       │
+       ▼
+  [9] GPS location captured and sent to webhook
+       │
+       ▼
+  [10] Monitor App detects network traffic and logs leak
+       │
+       ▼
+  [11] Server sends response: {"success": true, "message": "Location trigger sent"}
+       │
+       ▼
+  [12] Dashboard shows green toast: "✅ Location trigger sent"
+
+
+╔═══════════════════════════════════════════════════════════════════════════════╗
+║                          FILES & RESPONSIBILITIES                             ║
+╚═══════════════════════════════════════════════════════════════════════════════╝
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ LAPTOP SIDE                                                                  │
+├─────────────────────────────────────────────────────────────────────────────┤
+│                                                                              │
+│  remote_control/server.py                                                   │
+│  ├─ Flask web server (Python)                                               │
+│  ├─ API endpoints (/api/trigger/location, /clipboard, /media, /all)        │
+│  ├─ Device discovery (polls adb devices every request)                      │
+│  ├─ ADB command execution                                                   │
+│  └─ Response handling                                                        │
+│                                                                              │
+│  remote_control/templates/dashboard.html                                    │
+│  ├─ Web UI with device cards                                                │
+│  ├─ Individual action buttons                                               │
+│  ├─ Bulk action controls                                                    │
+│  ├─ Auto-refresh (3s interval)                                              │
+│  └─ Toast notifications                                                      │
+│                                                                              │
+│  remote_control/setup.bat                                                   │
+│  └─ Installs Flask via pip                                                  │
+│                                                                              │
+│  remote_control/start_server.bat                                            │
+│  └─ Starts Flask server on port 5000                                        │
+│                                                                              │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ ANDROID SIDE                                                                 │
+├─────────────────────────────────────────────────────────────────────────────┤
+│                                                                              │
+│  RemoteCommandReceiver.kt                                                   │
+│  ├─ BroadcastReceiver listening for REMOTE_COMMAND action                  │
+│  ├─ Parses command (send_location, send_clipboard, send_media)             │
+│  └─ Launches LeakyMainActivity with extras                                 │
+│                                                                              │
+│  LeakyMainActivity.kt (updated)                                             │
+│  ├─ onNewIntent() handles remote commands                                   │
+│  ├─ handleRemoteCommand() dispatches to appropriate method                  │
+│  ├─ ensurePermissionThenSend() for location                                 │
+│  ├─ readAndSendClipboard() for clipboard                                    │
+│  └─ ensureMediaPermissionThenSend() for media                               │
+│                                                                              │
+│  AndroidManifest.xml (updated)                                              │
+│  ├─ Activity: launchMode="singleTop" (reuses instance)                     │
+│  └─ Receiver: exported=true, REMOTE_COMMAND intent filter                  │
+│                                                                              │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+
+╔═══════════════════════════════════════════════════════════════════════════════╗
+║                        INSTALLATION SUMMARY                                   ║
+╚═══════════════════════════════════════════════════════════════════════════════╝
+
+┌──────────────┬──────────────────────────────────────┬─────────────────────────┐
+│ Step         │ Command                               │ What It Does            │
+├──────────────┼──────────────────────────────────────┼─────────────────────────┤
+│ 1. Setup     │ cd remote_control                     │ Installs Flask          │
+│   (once)     │ .\setup.bat                           │ (30 seconds)            │
+├──────────────┼──────────────────────────────────────┼─────────────────────────┤
+│ 2. Install   │ adb install -r leakyapp/build/...    │ Installs updated app    │
+│   APK        │ /apk/debug/leakyapp-debug.apk         │ (1 minute per device)   │
+├──────────────┼──────────────────────────────────────┼─────────────────────────┤
+│ 3. Start     │ cd remote_control                     │ Runs web server         │
+│   Server     │ .\start_server.bat                    │ (10 seconds)            │
+├──────────────┼──────────────────────────────────────┼─────────────────────────┤
+│ 4. Open      │ Browser → localhost:5000              │ Access dashboard        │
+│   Dashboard  │                                       │ (5 seconds)             │
+└──────────────┴──────────────────────────────────────┴─────────────────────────┘
+
+
+╔═══════════════════════════════════════════════════════════════════════════════╗
+║                          BULK ACTION EXAMPLE                                  ║
+╚═══════════════════════════════════════════════════════════════════════════════╝
+
+  You have 5 devices connected
+      │
+      ▼
+  [1] Select Device 1, 2, 3 (checkboxes)
+      │
+      ▼
+  [2] Click "🔥 Trigger ALL Leaks"
+      │
+      ▼
+  [3] Server sends to each selected device:
+      
+      Device 1:
+      ├─ Broadcast: send_location
+      ├─ Broadcast: send_clipboard  
+      └─ Broadcast: send_media (count=2)
+      
+      Device 2:
+      ├─ Broadcast: send_location
+      ├─ Broadcast: send_clipboard
+      └─ Broadcast: send_media (count=2)
+      
+      Device 3:
+      ├─ Broadcast: send_location
+      ├─ Broadcast: send_clipboard
+      └─ Broadcast: send_media (count=2)
+      │
+      ▼
+  [4] All 3 devices execute leaks simultaneously
+      │
+      ▼
+  [5] Monitor apps on all 3 devices detect and log leaks
+      │
+      ▼
+  [6] Dashboard shows: "✅ All leaks triggered on 3 device(s)"
+
+
+╔═══════════════════════════════════════════════════════════════════════════════╗
+║                           TECHNOLOGY STACK                                    ║
+╚═══════════════════════════════════════════════════════════════════════════════╝
+
+┌─────────────────┬───────────────────────────────────────────────────────────┐
+│ Component       │ Technology                                                 │
+├─────────────────┼───────────────────────────────────────────────────────────┤
+│ Web Server      │ Flask 3.0 (Python)                                        │
+│ Web UI          │ HTML5 + CSS3 + Vanilla JavaScript                         │
+│ Device Control  │ ADB (Android Debug Bridge)                                │
+│ Communication   │ HTTP REST API (JSON)                                      │
+│ Android Receiver│ Kotlin BroadcastReceiver                                  │
+│ UI Framework    │ Material Components for Android                           │
+│ Styling         │ CSS Gradients, Flexbox, Grid                              │
+│ Notifications   │ Toast messages (browser & Android)                        │
+└─────────────────┴───────────────────────────────────────────────────────────┘
+
+
+╔═══════════════════════════════════════════════════════════════════════════════╗
+║                              TESTING CHECKLIST                                ║
+╚═══════════════════════════════════════════════════════════════════════════════╝
+
+  □ Python 3.8+ installed
+  □ Flask installed (run setup.bat)
+  □ ADB available in PATH
+  □ Android device(s) connected via USB
+  □ USB debugging enabled on device(s)
+  □ Leaky app installed with remote support
+  □ Monitor app installed and running
+  □ Server started (start_server.bat)
+  □ Dashboard accessible (localhost:5000)
+  □ Devices appear in dashboard
+  □ Individual actions work (location, clipboard, media)
+  □ Bulk actions work (select multiple devices)
+  □ Monitor app detects leaks
+  □ Toast notifications appear
+
+
+╔═══════════════════════════════════════════════════════════════════════════════╗
+║                           TROUBLESHOOTING GUIDE                               ║
+╚═══════════════════════════════════════════════════════════════════════════════╝
+
+┌──────────────────────┬────────────────────────────────────────────────────────┐
+│ Problem              │ Solution                                                │
+├──────────────────────┼────────────────────────────────────────────────────────┤
+│ No devices show      │ 1. Check USB cable connected                           │
+│                      │ 2. Run: adb devices                                     │
+│                      │ 3. Accept USB debugging prompt on phone                 │
+│                      │ 4. Refresh dashboard (auto-refreshes every 3s)          │
+├──────────────────────┼────────────────────────────────────────────────────────┤
+│ Flask not found      │ Run: cd remote_control; .\setup.bat                     │
+├──────────────────────┼────────────────────────────────────────────────────────┤
+│ Commands don't work  │ 1. Check app installed: adb shell pm list packages     │
+│                      │ 2. Reinstall APK                                        │
+│                      │ 3. Check logs: adb logcat -s RemoteCommandReceiver     │
+├──────────────────────┼────────────────────────────────────────────────────────┤
+│ Port 5000 in use     │ Edit server.py line 219, change port to 5001           │
+├──────────────────────┼────────────────────────────────────────────────────────┤
+│ Permissions denied   │ Grant location/media permissions manually first time   │
+└──────────────────────┴────────────────────────────────────────────────────────┘
+
+
+════════════════════════════════════════════════════════════════════════════════
+
+                           🎉 SYSTEM READY TO USE! 🎉
+
+            Follow REMOTE_CONTROL_COMPLETE.md for installation steps
+
+════════════════════════════════════════════════════════════════════════════════
+```

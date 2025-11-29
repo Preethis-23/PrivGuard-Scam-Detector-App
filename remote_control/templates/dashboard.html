@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leaky App Remote Control</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .header h1 {
+            color: #1a202c;
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            color: #718096;
+            font-size: 14px;
+        }
+
+        .status-bar {
+            display: flex;
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            background: #f7fafc;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #48bb78;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .devices-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .device-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.2s;
+        }
+
+        .device-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .device-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .device-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        .device-info h3 {
+            font-size: 16px;
+            color: #1a202c;
+            margin-bottom: 4px;
+        }
+
+        .device-info p {
+            font-size: 12px;
+            color: #718096;
+            font-family: 'Courier New', monospace;
+        }
+
+        .device-checkbox {
+            margin-left: auto;
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+
+        .controls {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .btn {
+            padding: 10px 16px;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .btn-location {
+            background: #4299e1;
+            color: white;
+        }
+
+        .btn-clipboard {
+            background: #ed8936;
+            color: white;
+        }
+
+        .btn-media {
+            background: #48bb78;
+            color: white;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-danger {
+            background: #f56565;
+            color: white;
+        }
+
+        .bulk-controls {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+        }
+
+        .bulk-controls h2 {
+            font-size: 18px;
+            color: #1a202c;
+            margin-bottom: 16px;
+        }
+
+        .bulk-actions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 12px;
+        }
+
+        .input-group {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .input-group label {
+            font-size: 14px;
+            color: #4a5568;
+            font-weight: 500;
+        }
+
+        .input-group input {
+            padding: 8px 12px;
+            border: 1px solid #cbd5e0;
+            border-radius: 6px;
+            font-size: 14px;
+            width: 80px;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #1a202c;
+            color: white;
+            padding: 16px 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            display: none;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .toast.show {
+            display: block;
+        }
+
+        .toast.success {
+            background: #48bb78;
+        }
+
+        .toast.error {
+            background: #f56565;
+        }
+
+        .empty-state {
+            background: white;
+            border-radius: 12px;
+            padding: 60px 20px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .empty-state h3 {
+            font-size: 20px;
+            color: #1a202c;
+            margin-bottom: 8px;
+        }
+
+        .empty-state p {
+            color: #718096;
+            margin-bottom: 20px;
+        }
+
+        .spinner {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 0.6s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚀 Leaky App Remote Control Dashboard</h1>
+            <p>Control multiple Android devices from your laptop</p>
+            <div class="status-bar">
+                <div class="status-badge">
+                    <div class="status-dot"></div>
+                    <span id="device-count">0 devices connected</span>
+                </div>
+                <div class="status-badge">
+                    <span>⏰ Auto-refresh: 3s</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="bulk-controls" id="bulk-controls" style="display: none;">
+            <h2>📡 Bulk Actions</h2>
+            <div class="bulk-actions">
+                <button class="btn btn-primary" onclick="triggerAllSelected('location')">
+                    📍 Send Location (All)
+                </button>
+                <button class="btn btn-primary" onclick="triggerAllSelected('clipboard')">
+                    📋 Send Clipboard (All)
+                </button>
+                <div class="input-group">
+                    <label>Media Count:</label>
+                    <input type="number" id="bulk-media-count" value="2" min="1" max="100">
+                    <button class="btn btn-primary" onclick="triggerAllSelected('media')">
+                        🖼️ Upload Media
+                    </button>
+                </div>
+                <button class="btn btn-danger" onclick="triggerAllSelected('all')">
+                    🔥 Trigger ALL Leaks
+                </button>
+            </div>
+        </div>
+
+        <div class="devices-grid" id="devices-container">
+            <div class="empty-state">
+                <h3>📱 No devices connected</h3>
+                <p>Connect your Android device(s) via USB and enable USB debugging</p>
+                <div class="spinner"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script>
+        let devices = [];
+        let selectedDevices = new Set();
+
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.className = `toast ${type} show`;
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        async function fetchDevices() {
+            try {
+                const response = await fetch('/api/devices');
+                const data = await response.json();
+                
+                if (data.success) {
+                    devices = data.devices;
+                    updateDeviceCount(data.count);
+                    renderDevices(data.devices);
+                }
+            } catch (error) {
+                console.error('Failed to fetch devices:', error);
+            }
+        }
+
+        function updateDeviceCount(count) {
+            document.getElementById('device-count').textContent = 
+                `${count} device${count !== 1 ? 's' : ''} connected`;
+        }
+
+        function renderDevices(devices) {
+            const container = document.getElementById('devices-container');
+            
+            if (devices.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <h3>📱 No devices connected</h3>
+                        <p>Connect your Android device(s) via USB and enable USB debugging</p>
+                        <div class="spinner"></div>
+                    </div>
+                `;
+                document.getElementById('bulk-controls').style.display = 'none';
+                return;
+            }
+
+            document.getElementById('bulk-controls').style.display = 'block';
+            
+            container.innerHTML = devices.map(device => `
+                <div class="device-card">
+                    <div class="device-header">
+                        <div class="device-icon">📱</div>
+                        <div class="device-info">
+                            <h3>${device.model}</h3>
+                            <p>${device.id}</p>
+                        </div>
+                        <input type="checkbox" 
+                               class="device-checkbox" 
+                               data-device-id="${device.id}"
+                               onchange="toggleDevice('${device.id}', this.checked)">
+                    </div>
+                    <div class="controls">
+                        <button class="btn btn-location" onclick="triggerAction('${device.id}', 'location')">
+                            📍 Send Location
+                        </button>
+                        <button class="btn btn-clipboard" onclick="triggerAction('${device.id}', 'clipboard')">
+                            📋 Send Clipboard
+                        </button>
+                        <div class="input-group">
+                            <input type="number" id="media-count-${device.id}" value="2" min="1" max="100" style="flex: 1;">
+                            <button class="btn btn-media" onclick="triggerMedia('${device.id}')" style="flex: 2;">
+                                🖼️ Upload Media
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function toggleDevice(deviceId, checked) {
+            if (checked) {
+                selectedDevices.add(deviceId);
+            } else {
+                selectedDevices.delete(deviceId);
+            }
+        }
+
+        async function triggerAction(deviceId, action) {
+            const button = event.target;
+            const originalText = button.innerHTML;
+            button.innerHTML = '<span class="spinner"></span> Sending...';
+            button.disabled = true;
+
+            try {
+                const response = await fetch(`/api/trigger/${action}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ device_id: deviceId })
+                });
+
+                const data = await response.json();
+                
+                if (data.success) {
+                    showToast(data.message, 'success');
+                } else {
+                    showToast(`Failed: ${data.error}`, 'error');
+                }
+            } catch (error) {
+                showToast(`Error: ${error.message}`, 'error');
+            } finally {
+                button.innerHTML = originalText;
+                button.disabled = false;
+            }
+        }
+
+        async function triggerMedia(deviceId) {
+            const count = document.getElementById(`media-count-${deviceId}`).value;
+            const button = event.target;
+            const originalText = button.innerHTML;
+            button.innerHTML = '<span class="spinner"></span> Uploading...';
+            button.disabled = true;
+
+            try {
+                const response = await fetch('/api/trigger/media', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ 
+                        device_id: deviceId,
+                        count: parseInt(count)
+                    })
+                });
+
+                const data = await response.json();
+                
+                if (data.success) {
+                    showToast(data.message, 'success');
+                } else {
+                    showToast(`Failed: ${data.error}`, 'error');
+                }
+            } catch (error) {
+                showToast(`Error: ${error.message}`, 'error');
+            } finally {
+                button.innerHTML = originalText;
+                button.disabled = false;
+            }
+        }
+
+        async function triggerAllSelected(action) {
+            if (selectedDevices.size === 0) {
+                showToast('Please select at least one device', 'error');
+                return;
+            }
+
+            const button = event.target;
+            const originalText = button.innerHTML;
+            button.innerHTML = '<span class="spinner"></span> Processing...';
+            button.disabled = true;
+
+            try {
+                if (action === 'all') {
+                    const mediaCount = document.getElementById('bulk-media-count').value;
+                    const response = await fetch('/api/trigger/all', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ 
+                            device_ids: Array.from(selectedDevices),
+                            media_count: parseInt(mediaCount)
+                        })
+                    });
+                    const data = await response.json();
+                    showToast(data.message, data.success ? 'success' : 'error');
+                } else if (action === 'media') {
+                    const mediaCount = document.getElementById('bulk-media-count').value;
+                    for (const deviceId of selectedDevices) {
+                        await fetch('/api/trigger/media', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ 
+                                device_id: deviceId,
+                                count: parseInt(mediaCount)
+                            })
+                        });
+                    }
+                    showToast(`Media upload triggered on ${selectedDevices.size} device(s)`, 'success');
+                } else {
+                    for (const deviceId of selectedDevices) {
+                        await fetch(`/api/trigger/${action}`, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ device_id: deviceId })
+                        });
+                    }
+                    showToast(`${action} triggered on ${selectedDevices.size} device(s)`, 'success');
+                }
+            } catch (error) {
+                showToast(`Error: ${error.message}`, 'error');
+            } finally {
+                button.innerHTML = originalText;
+                button.disabled = false;
+            }
+        }
+
+        // Auto-refresh devices every 3 seconds
+        fetchDevices();
+        setInterval(fetchDevices, 3000);
+    </script>
+</body>
+</html>

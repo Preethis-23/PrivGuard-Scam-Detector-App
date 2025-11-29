@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!--
+    Base application theme. This is the theme that will be used for both
+    light and dark modes unless overridden in the values-night folder.
+    By inheriting from Theme.Material3.DayNight.NoActionBar, you get all the
+    Material 3 styles like TextAppearance.Material3.titleMedium.
+    -->
+    <style name="Base.Theme.AppDataLeakageDetect" parent="Theme.Material3.DayNight.NoActionBar">
+        <!--
+        Customize your theme here. Material 3 uses a new set of color attributes.
+        You can uncomment and define colors for your brand. For example:
+
+        <item name="colorPrimary">@color/purple_500</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorPrimaryContainer">@color/purple_700</item>
+        <item name="colorOnPrimaryContainer">@color/white</item>
+
+        Note: 'colorPrimaryVariant' is deprecated and should not be used.
+        -->
+        <item name="colorPrimary">@color/purple_500</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="android:statusBarColor" tools:targetApi="l">@color/purple_700</item>
+
+    </style>
+
+    <!-- The main theme that the application uses. It inherits from the Base theme. -->
+    <style name="Theme.AppDataLeakageDetect" parent="Base.Theme.AppDataLeakageDetect" />
+</resources>
